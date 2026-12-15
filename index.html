@@ -137,14 +137,21 @@ section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
 .arrow svg{width:20px;height:20px}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .card{flex:0 0 clamp(190px,22vw,252px);min-width:0;scroll-snap-align:start}
-.frame{position:relative;aspect-ratio:9/16;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:12px;overflow:hidden}
+.frame{position:relative;aspect-ratio:9/16;border:1px solid var(--line);overflow:hidden;background:#111}
+.frame .cover{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;text-align:left;cursor:pointer}
+.has-cover .cover{background:linear-gradient(rgba(0,0,0,.35),transparent 28%,transparent 72%,rgba(0,0,0,.35))}
+.has-cover .big{visibility:hidden}
+.frame.playing .cover{display:none}
+.frame .media{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+video.media{object-fit:contain}
+.frame .igwrap{position:absolute;inset:0;overflow:auto;background:#fff}
+.frame .igwrap iframe{border:0;width:340px;transform-origin:0 0;display:block}
 .frame .tag{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;align-self:flex-start}
 .frame .play{align-self:center;margin-top:auto;margin-bottom:auto;width:48px;height:48px;color:#fff;opacity:.9}
 .frame .big{font-family:var(--display);font-weight:800;color:#fff;font-size:20px;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
-button.frame{width:100%;text-align:left;color:#fff;cursor:pointer}
-button.frame .play{transition:transform .15s}
-button.frame:hover .play{transform:scale(1.1)}
-button.frame:hover{border-color:var(--accent)}
+.frame .play{transition:transform .15s}
+.frame .cover:hover .play{transform:scale(1.1)}
+.frame:hover{border-color:var(--accent)}
 .card h4{margin-top:10px;font-size:15px;font-weight:600;line-height:1.35}
 .card.wide{flex-basis:clamp(280px,46vw,560px)}
 .card.wide .frame{aspect-ratio:16/9}
@@ -161,15 +168,6 @@ button.frame:hover{border-color:var(--accent)}
 .other h3{font-family:var(--display);font-weight:700;font-size:20px}
 .other p{color:var(--muted);font-size:15px}
 .other .more{justify-self:start;margin-top:4px}
-dialog.player{border:0;padding:0;background:transparent;color:var(--ink);max-width:96vw;max-height:96vh;overflow:visible}
-dialog.player::backdrop{background:rgba(0,0,0,.86)}
-.player-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
-.player-top a{font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent)}
-.close{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
-.close svg{width:18px;height:18px}
-.player-box iframe{display:block;border:0;background:#000}
-.player-box.yt iframe{width:min(960px,92vw);height:auto;aspect-ratio:16/9;max-height:80vh}
-.player-box.ig iframe{width:min(400px,92vw);height:min(720px,84vh);background:#fff}
 .feat .btn{margin-top:16px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--ink);background:transparent}
@@ -252,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <h2 data-en="Masterclass made with the Financial Times" data-ru="Мастер-класс, сделанный с Financial Times">Masterclass made with the Financial Times</h2>
       <p data-en="Investing Masterclass, 2023. I made all the motion graphics for 10 lessons and edited several of them. The first lesson has 375K+ views." data-ru="Мастер-класс по инвестициям, 2023. Я сделал всю моушн-графику для 10 уроков и смонтировал несколько из них. У первого урока больше 375 тыс. просмотров.">Investing Masterclass, 2023. I made all the motion graphics for 10 lessons and edited several of them. The first lesson has 375K+ views.</p>
-      <button class="btn" type="button" data-video="yt:DtGvf5lWCDs" data-en="Watch lesson 1" data-ru="Смотреть урок 1">Watch lesson 1</button>
+      <button class="btn" type="button" data-play="yt:DtGvf5lWCDs" data-en="Watch lesson 1" data-ru="Смотреть урок 1">Watch lesson 1</button>
     </div>
   </div>
 
@@ -408,7 +406,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="head">
     <div>
       <h2 id="h-raboty" data-en="Work" data-ru="Работы">Work</h2>
-      <p data-en="Selected projects. Tap a video to play it here." data-ru="Избранные проекты. Нажмите на видео, чтобы посмотреть его здесь.">Selected projects. Tap a video to play it here.</p>
+      <p data-en="Selected projects. Tap a cover to play the video." data-ru="Избранные проекты. Нажмите на обложку, чтобы посмотреть видео.">Selected projects. Tap a cover to play the video.</p>
     </div>
   </div>
 
@@ -421,7 +419,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="rail">
       <article class="card wide">
-        <button class="frame" type="button" data-video="yt:DtGvf5lWCDs" style="background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.7)),#101820 url(https://i.ytimg.com/vi/DtGvf5lWCDs/hqdefault.jpg) center/cover" aria-label="Play: Lesson 1" data-aria-en="Play: Lesson 1" data-aria-ru="Смотреть: Урок 1"><span class="tag">YouTube</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Lesson 1" data-ru="Урок 1">Lesson 1</span></button>
+        <div class="frame has-cover" data-video="yt:DtGvf5lWCDs" style="background:#111 url(https://i.ytimg.com/vi/DtGvf5lWCDs/hqdefault.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Lesson 1" data-aria-en="Play: Lesson 1" data-aria-ru="Смотреть: Урок 1"><span class="tag">YouTube</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Lesson 1" data-ru="Урок 1">Lesson 1</span></button></div>
         <h4 data-en="Investing Masterclass, lesson 1" data-ru="Мастер-класс по инвестициям, урок 1">Investing Masterclass, lesson 1</h4>
         <p data-en="Motion graphics" data-ru="Моушн-графика">Motion graphics</p>
       </article>
@@ -439,32 +437,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="rail" tabindex="0" aria-label="NYC Water Cruises videos">
       <article class="card">
-        <button class="frame g-biz" type="button" data-video="ig:p/DfadhcTiBOR" aria-label="Play: Sales video" data-aria-en="Play: Sales video" data-aria-ru="Смотреть: Продающее видео"><span class="tag" data-en="Paid ad" data-ru="Реклама">Paid ad</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Sales video" data-ru="Продающее видео">Sales video</span></button>
+        <div class="frame has-cover" data-video="ig:p/DfadhcTiBOR" data-file="media/DfadhcTiBOR.mp4" style="background:#111 url(media/DfadhcTiBOR.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Sales video" data-aria-en="Play: Sales video" data-aria-ru="Смотреть: Продающее видео"><span class="tag" data-en="Paid ad" data-ru="Реклама">Paid ad</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Sales video" data-ru="Продающее видео">Sales video</span></button></div>
         <h4 data-en="Sales video" data-ru="Продающее видео">Sales video</h4>
         <p data-en="About 20 leads in 10 days as a paid ad" data-ru="Около 20 заявок за 10 дней в рекламе">About 20 leads in 10 days as a paid ad</p>
       </article>
       <article class="card">
-        <button class="frame g-city" type="button" data-video="ig:reel/Db81cBNihUA" aria-label="Play: Top reel" data-aria-en="Play: Top reel" data-aria-ru="Смотреть: Лучший рилс"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">87K</span></button>
+        <div class="frame has-cover" data-video="ig:reel/Db81cBNihUA" data-file="media/Db81cBNihUA.mp4" style="background:#111 url(media/Db81cBNihUA.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Top reel" data-aria-en="Play: Top reel" data-aria-ru="Смотреть: Лучший рилс"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">87K</span></button></div>
         <h4 data-en="Top reel" data-ru="Лучший рилс">Top reel</h4>
         <p data-en="87K views" data-ru="87 тыс. просмотров">87K views</p>
       </article>
       <article class="card">
-        <button class="frame g-night" type="button" data-video="ig:reel/DWzZxEDgtax" aria-label="Play: Fourth of July on the water" data-aria-en="Play: Fourth of July on the water" data-aria-ru="Смотреть: 4 июля на воде"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="July 4th" data-ru="4 июля">July 4th</span></button>
+        <div class="frame has-cover" data-video="ig:reel/DWzZxEDgtax" data-file="media/DWzZxEDgtax.mp4" style="background:#111 url(media/DWzZxEDgtax.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Fourth of July on the water" data-aria-en="Play: Fourth of July on the water" data-aria-ru="Смотреть: 4 июля на воде"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="July 4th" data-ru="4 июля">July 4th</span></button></div>
         <h4 data-en="Fourth of July on the water" data-ru="4 июля на воде">Fourth of July on the water</h4>
         <p data-en="35K views" data-ru="35 тыс. просмотров">35K views</p>
       </article>
       <article class="card">
-        <button class="frame g-motion" type="button" data-video="ig:reel/DWFMM11jmEb" aria-label="Play: All of New York's fun on one boat" data-aria-en="Play: All of New York's fun on one boat" data-aria-ru="Смотреть: Всё веселье Нью-Йорка на одной яхте"><span class="tag" data-en="Concept" data-ru="Концепт">Concept</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="NYC on one boat" data-ru="Нью-Йорк на одной яхте">NYC on one boat</span></button>
+        <div class="frame has-cover" data-video="ig:reel/DWFMM11jmEb" data-file="media/DWFMM11jmEb.mp4" style="background:#111 url(media/DWFMM11jmEb.jpg) center/cover"><button class="cover" type="button" aria-label="Play: All of New York's fun on one boat" data-aria-en="Play: All of New York's fun on one boat" data-aria-ru="Смотреть: Всё веселье Нью-Йорка на одной яхте"><span class="tag" data-en="Concept" data-ru="Концепт">Concept</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="NYC on one boat" data-ru="Нью-Йорк на одной яхте">NYC on one boat</span></button></div>
         <h4 data-en="All of New York's fun on one boat" data-ru="Всё веселье Нью-Йорка на одной яхте">All of New York's fun on one boat</h4>
         <p data-en="Concept video" data-ru="Концептуальное видео">Concept video</p>
       </article>
       <article class="card">
-        <button class="frame g-autumn" type="button" data-video="ig:reel/DLYHD6ySxho" aria-label="Play: Celebrations and corporate events" data-aria-en="Play: Celebrations and corporate events" data-aria-ru="Смотреть: Праздники и корпоративы"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Events" data-ru="Праздники">Events</span></button>
+        <div class="frame has-cover" data-video="ig:reel/DLYHD6ySxho" data-noembed style="background:#111 url(media/DLYHD6ySxho.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Celebrations and corporate events" data-aria-en="Play: Celebrations and corporate events" data-aria-ru="Смотреть: Праздники и корпоративы"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Events" data-ru="Праздники">Events</span></button></div>
         <h4 data-en="Celebrations and corporate events" data-ru="Праздники и корпоративы">Celebrations and corporate events</h4>
         <p data-en="Events on board" data-ru="Мероприятия на борту">Events on board</p>
       </article>
       <article class="card">
-        <button class="frame g-mono" type="button" data-video="ig:reel/DNTrgX3yIlZ" aria-label="Play: Soft, cinematic mood piece" data-aria-en="Play: Soft, cinematic mood piece" data-aria-ru="Смотреть: Мягкое кинематографичное настроение"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Mood" data-ru="Настроение">Mood</span></button>
+        <div class="frame has-cover" data-video="ig:reel/DNTrgX3yIlZ" data-noembed style="background:#111 url(media/DNTrgX3yIlZ.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Soft, cinematic mood piece" data-aria-en="Play: Soft, cinematic mood piece" data-aria-ru="Смотреть: Мягкое кинематографичное настроение"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Mood" data-ru="Настроение">Mood</span></button></div>
         <h4 data-en="Soft, cinematic mood piece" data-ru="Мягкое кинематографичное настроение">Soft, cinematic mood piece</h4>
         <p data-en="Cinematic style" data-ru="Кинематографичный стиль">Cinematic style</p>
       </article>
@@ -482,23 +480,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="rail" tabindex="0" aria-label="Central Park Cafe videos">
       <article class="card">
-        <button class="frame g-cafe" type="button" data-video="ig:reel/DLibCkHvCDh" data-noembed aria-label="Play: One ice cube, every cocktail on the menu" data-aria-en="Play: One ice cube, every cocktail on the menu" data-aria-ru="Смотреть: Один кубик льда, все коктейли меню"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Cocktails" data-ru="Коктейли">Cocktails</span></button>
+        <div class="frame has-cover" data-video="ig:reel/DLibCkHvCDh" data-noembed style="background:#111 url(media/DLibCkHvCDh.jpg) center/cover"><button class="cover" type="button" aria-label="Play: One ice cube, every cocktail on the menu" data-aria-en="Play: One ice cube, every cocktail on the menu" data-aria-ru="Смотреть: Один кубик льда, все коктейли меню"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Cocktails" data-ru="Коктейли">Cocktails</span></button></div>
         <h4 data-en="One ice cube, every cocktail on the menu" data-ru="Один кубик льда, все коктейли меню">One ice cube, every cocktail on the menu</h4>
       </article>
       <article class="card">
-        <button class="frame g-autumn" type="button" data-video="ig:p/DMd1yd6PMk2" aria-label="Play: Swipe the screen: burger turns into pizza" data-aria-en="Play: Swipe the screen: burger turns into pizza" data-aria-ru="Смотреть: Свайп по экрану: бургер превращается в пиццу"><span class="tag" data-en="Concept" data-ru="Концепт">Concept</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Burger to pizza" data-ru="Бургер в пиццу">Burger to pizza</span></button>
+        <div class="frame has-cover" data-video="ig:p/DMd1yd6PMk2" data-file="media/DMd1yd6PMk2.mp4" style="background:#111 url(media/DMd1yd6PMk2.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Swipe the screen: burger turns into pizza" data-aria-en="Play: Swipe the screen: burger turns into pizza" data-aria-ru="Смотреть: Свайп по экрану: бургер превращается в пиццу"><span class="tag" data-en="Concept" data-ru="Концепт">Concept</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Burger to pizza" data-ru="Бургер в пиццу">Burger to pizza</span></button></div>
         <h4 data-en="Swipe the screen: burger turns into pizza" data-ru="Свайп по экрану: бургер превращается в пиццу">Swipe the screen: burger turns into pizza</h4>
       </article>
       <article class="card">
-        <button class="frame g-motion" type="button" data-video="ig:p/DJr-w1Sv-1m" aria-label="Play: The atmosphere, with a graphic finish" data-aria-en="Play: The atmosphere, with a graphic finish" data-aria-ru="Смотреть: Атмосфера с графическим финалом"><span class="tag" data-en="Motion" data-ru="Моушн">Motion</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Atmosphere" data-ru="Атмосфера">Atmosphere</span></button>
+        <div class="frame has-cover" data-video="ig:p/DJr-w1Sv-1m" data-file="media/DJr-w1Sv-1m.mp4" style="background:#111 url(media/DJr-w1Sv-1m.jpg) center/cover"><button class="cover" type="button" aria-label="Play: The atmosphere, with a graphic finish" data-aria-en="Play: The atmosphere, with a graphic finish" data-aria-ru="Смотреть: Атмосфера с графическим финалом"><span class="tag" data-en="Motion" data-ru="Моушн">Motion</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Atmosphere" data-ru="Атмосфера">Atmosphere</span></button></div>
         <h4 data-en="The atmosphere, with a graphic finish" data-ru="Атмосфера с графическим финалом">The atmosphere, with a graphic finish</h4>
       </article>
       <article class="card">
-        <button class="frame g-night" type="button" data-video="ig:p/DOWKNovDG_r" aria-label="Play: Invitation to the nightly show" data-aria-en="Play: Invitation to the nightly show" data-aria-ru="Смотреть: Приглашение на вечернее шоу"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Night show" data-ru="Вечернее шоу">Night show</span></button>
+        <div class="frame has-cover" data-video="ig:p/DOWKNovDG_r" data-file="media/DOWKNovDG_r.mp4" style="background:#111 url(media/DOWKNovDG_r.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Invitation to the nightly show" data-aria-en="Play: Invitation to the nightly show" data-aria-ru="Смотреть: Приглашение на вечернее шоу"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Night show" data-ru="Вечернее шоу">Night show</span></button></div>
         <h4 data-en="Invitation to the nightly show" data-ru="Приглашение на вечернее шоу">Invitation to the nightly show</h4>
       </article>
       <article class="card">
-        <button class="frame g-cafe" type="button" data-video="ig:p/DbD0sZxxrVX" aria-label="Play: Burger, from grill to plate" data-aria-en="Play: Burger, from grill to plate" data-aria-ru="Смотреть: Бургер: от гриля до тарелки"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Grill to plate" data-ru="С гриля на тарелку">Grill to plate</span></button>
+        <div class="frame has-cover" data-video="ig:p/DbD0sZxxrVX" data-file="media/DbD0sZxxrVX.mp4" style="background:#111 url(media/DbD0sZxxrVX.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Burger, from grill to plate" data-aria-en="Play: Burger, from grill to plate" data-aria-ru="Смотреть: Бургер: от гриля до тарелки"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Grill to plate" data-ru="С гриля на тарелку">Grill to plate</span></button></div>
         <h4 data-en="Burger, from grill to plate" data-ru="Бургер: от гриля до тарелки">Burger, from grill to plate</h4>
       </article>
     </div>
@@ -514,22 +512,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="rail" tabindex="0" aria-label="Andre Tan videos">
       <article class="card">
-        <button class="frame g-mono" type="button" data-video="ig:p/De8luBRuV7v" aria-label="Play: Filmed for his main account" data-aria-en="Play: Filmed for his main account" data-aria-ru="Смотреть: Съёмка для основного аккаунта"><span class="tag" data-en="Filming" data-ru="Съёмка">Filming</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Andre Tan</span></button>
+        <div class="frame has-cover" data-video="ig:p/De8luBRuV7v" data-file="media/De8luBRuV7v.mp4" style="background:#111 url(media/De8luBRuV7v.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Filmed for his main account" data-aria-en="Play: Filmed for his main account" data-aria-ru="Смотреть: Съёмка для основного аккаунта"><span class="tag" data-en="Filming" data-ru="Съёмка">Filming</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Andre Tan</span></button></div>
         <h4 data-en="Filmed for his main account" data-ru="Съёмка для основного аккаунта">Filmed for his main account</h4>
         <p data-en="Videography" data-ru="Съёмка">Videography</p>
       </article>
       <article class="card">
-        <button class="frame g-city" type="button" data-video="ig:p/DdZpuvJtFl_" aria-label="Play: Attention: the currency of the next 20 years" data-aria-en="Play: Attention: the currency of the next 20 years" data-aria-ru="Смотреть: Внимание: валюта ближайших 20 лет"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Attention" data-ru="Внимание">Attention</span></button>
+        <div class="frame has-cover" data-video="ig:p/DdZpuvJtFl_" data-file="media/DdZpuvJtFl_.mp4" style="background:#111 url(media/DdZpuvJtFl_.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Attention: the currency of the next 20 years" data-aria-en="Play: Attention: the currency of the next 20 years" data-aria-ru="Смотреть: Внимание: валюта ближайших 20 лет"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Attention" data-ru="Внимание">Attention</span></button></div>
         <h4 data-en="Attention: the currency of the next 20 years" data-ru="Внимание: валюта ближайших 20 лет">Attention: the currency of the next 20 years</h4>
         <p data-en="Editing, footage, sound" data-ru="Монтаж, съёмка, звук">Editing, footage, sound</p>
       </article>
       <article class="card">
-        <button class="frame g-motion" type="button" data-video="ig:p/Ddj8ho2tVEO" aria-label="Play: Why a diploma matters less than self-education" data-aria-en="Play: Why a diploma matters less than self-education" data-aria-ru="Смотреть: Почему диплом значит меньше, чем самообразование"><span class="tag" data-en="Infographics" data-ru="Инфографика">Infographics</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Self-education" data-ru="Самообразование">Self-education</span></button>
+        <div class="frame has-cover" data-video="ig:p/Ddj8ho2tVEO" data-file="media/Ddj8ho2tVEO.mp4" style="background:#111 url(media/Ddj8ho2tVEO.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Why a diploma matters less than self-education" data-aria-en="Play: Why a diploma matters less than self-education" data-aria-ru="Смотреть: Почему диплом значит меньше, чем самообразование"><span class="tag" data-en="Infographics" data-ru="Инфографика">Infographics</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Self-education" data-ru="Самообразование">Self-education</span></button></div>
         <h4 data-en="Why a diploma matters less than self-education" data-ru="Почему диплом значит меньше, чем самообразование">Why a diploma matters less than self-education</h4>
         <p data-en="Editing, infographics" data-ru="Монтаж, инфографика">Editing, infographics</p>
       </article>
       <article class="card">
-        <button class="frame g-biz" type="button" data-video="ig:p/Ddxa2hitkxe" aria-label="Play: Invest in yourself" data-aria-en="Play: Invest in yourself" data-aria-ru="Смотреть: Инвестируй в себя"><span class="tag" data-en="Graphics" data-ru="Графика">Graphics</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Invest in yourself" data-ru="Инвестируй в себя">Invest in yourself</span></button>
+        <div class="frame has-cover" data-video="ig:p/Ddxa2hitkxe" data-file="media/Ddxa2hitkxe.mp4" style="background:#111 url(media/Ddxa2hitkxe.jpg) center/cover"><button class="cover" type="button" aria-label="Play: Invest in yourself" data-aria-en="Play: Invest in yourself" data-aria-ru="Смотреть: Инвестируй в себя"><span class="tag" data-en="Graphics" data-ru="Графика">Graphics</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Invest in yourself" data-ru="Инвестируй в себя">Invest in yourself</span></button></div>
         <h4 data-en="Invest in yourself" data-ru="Инвестируй в себя">Invest in yourself</h4>
         <p data-en="Editing, graphics" data-ru="Монтаж, графика">Editing, graphics</p>
       </article>
@@ -545,7 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="rail">
       <article class="card wide">
-        <button class="frame" type="button" data-video="yt:euZ-hs0qZj0" style="background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.7)),#050505 url(https://i.ytimg.com/vi/euZ-hs0qZj0/hqdefault.jpg) center/cover" aria-label="Play: BLAT, Kaifutsii" data-aria-en="Play: BLAT, Kaifutsii" data-aria-ru="Смотреть: BLAT, Kaifutsii"><span class="tag">YouTube · 360°</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Kaifutsii</span></button>
+        <div class="frame has-cover" data-video="yt:euZ-hs0qZj0" style="background:#111 url(https://i.ytimg.com/vi/euZ-hs0qZj0/hqdefault.jpg) center/cover"><button class="cover" type="button" aria-label="Play: BLAT, Kaifutsii" data-aria-en="Play: BLAT, Kaifutsii" data-aria-ru="Смотреть: BLAT, Kaifutsii"><span class="tag">YouTube · 360°</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Kaifutsii</span></button></div>
         <h4 data-en="Official 360° music video" data-ru="Официальный клип 360°">Official 360° music video</h4>
         <p data-en="Drag the video to look around" data-ru="Потяните видео, чтобы осмотреться">Drag the video to look around</p>
       </article>
@@ -599,14 +597,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="label" href="#top" data-go="top" data-en="Back to top" data-ru="Наверх">Back to top</a>
   </div>
 </footer>
-
-<dialog class="player" id="player" aria-label="Video">
-  <div class="player-top">
-    <a id="player-ext" href="#" target="_blank" rel="noopener"></a>
-    <button class="close" type="button" id="player-close" aria-label="Close" data-aria-en="Close" data-aria-ru="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
-  </div>
-  <div class="player-box" id="player-box"></div>
-</dialog>
 
 <script>
 (function(){
@@ -733,38 +723,62 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     });
   });
 
-  // Плеер
-  var dlg = $('#player'), box = $('#player-box'), ext = $('#player-ext');
-  function openVideo(v, title, noembed){
-    var i = v.indexOf(':'), kind = v.slice(0, i), id = v.slice(i + 1), src, url;
-    if(kind === 'yt'){
-      src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      url = 'https://www.youtube.com/watch?v=' + id;
-    } else {
-      src = 'https://www.instagram.com/' + id + '/embed/';
-      url = 'https://www.instagram.com/' + id + '/';
-    }
-    if(noembed || !dlg || typeof dlg.showModal !== 'function'){ window.open(url, '_blank', 'noopener'); return; }
-    box.className = 'player-box ' + kind;
-    box.innerHTML = '';
-    var f = document.createElement('iframe');
-    f.src = src; f.title = title || 'Video';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer';
-    f.allowFullscreen = true;
-    box.appendChild(f);
-    ext.href = url;
-    ext.textContent = L(kind === 'yt' ? UI.openYt : UI.openIg);
-    dlg.showModal();
+  // Видео прямо в карточке
+  function stopAll(except){
+    $$('.frame.playing').forEach(function(f){
+      if(f === except){ return; }
+      var m = $('.media', f) || $('.igwrap', f);
+      if(m){ f.removeChild(m); }
+      f.classList.remove('playing');
+    });
   }
-  $$('[data-video]').forEach(function(b){
+  function play(frame){
+    var v = frame.getAttribute('data-video'), i = v.indexOf(':');
+    var kind = v.slice(0, i), ref = v.slice(i + 1);
+    var url = kind === 'yt' ? 'https://www.youtube.com/watch?v=' + ref : 'https://www.instagram.com/' + ref + '/';
+    if(frame.hasAttribute('data-noembed')){ window.open(url, '_blank', 'noopener'); return; }
+    stopAll(frame);
+    if(frame.classList.contains('playing')){ return; }
+    var file = frame.getAttribute('data-file'), el;
+    if(file){
+      el = document.createElement('video');
+      el.className = 'media';
+      el.src = file; el.controls = true; el.autoplay = true; el.playsInline = true;
+      el.setAttribute('playsinline', '');
+    } else if(kind === 'yt'){
+      el = document.createElement('iframe');
+      el.className = 'media';
+      el.src = 'https://www.youtube-nocookie.com/embed/' + ref + '?autoplay=1&rel=0&playsinline=1';
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer';
+      el.allowFullscreen = true;
+      el.title = $('.cover', frame).getAttribute('aria-label') || 'Video';
+    } else {
+      el = document.createElement('div');
+      el.className = 'igwrap';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.instagram.com/' + ref + '/embed/';
+      f.allow = 'autoplay; encrypted-media; fullscreen';
+      f.title = $('.cover', frame).getAttribute('aria-label') || 'Video';
+      var scale = frame.clientWidth / 340;
+      f.style.transform = 'scale(' + scale + ')';
+      f.style.height = Math.round(frame.clientHeight / scale) + 'px';
+      el.appendChild(f);
+    }
+    frame.appendChild(el);
+    frame.classList.add('playing');
+    if(el.tagName === 'VIDEO'){ var pr = el.play(); if(pr && pr.catch){ pr.catch(function(){}); } }
+  }
+  $$('.frame[data-video] .cover').forEach(function(b){
+    b.addEventListener('click', function(){ play(b.parentNode); });
+  });
+  $$('[data-play]').forEach(function(b){
     b.addEventListener('click', function(){
-      var t = (b.getAttribute('aria-label') || b.textContent || '').replace(/^[^:]*:\s*/, '');
-      openVideo(b.getAttribute('data-video'), t, b.hasAttribute('data-noembed'));
+      var f = $('.frame[data-video="' + b.getAttribute('data-play') + '"]');
+      if(!f){ return; }
+      f.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+      play(f);
     });
   });
-  $('#player-close').addEventListener('click', function(){ dlg.close(); });
-  dlg.addEventListener('click', function(e){ if(e.target === dlg){ dlg.close(); } });
-  dlg.addEventListener('close', function(){ box.innerHTML = ''; });
 
   // Язык
   function applyLang(){
