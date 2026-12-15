@@ -54,7 +54,7 @@ h1 span:nth-child(2){color:var(--muted)}
 h1 span:nth-child(3){color:var(--accent)}
 .lead{margin-top:24px;max-width:46ch;color:var(--muted);font-size:clamp(17px,2vw,20px)}
 .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}
-.stack .f{aspect-ratio:9/16;border:1px solid var(--line)}
+.stack .f{aspect-ratio:9/16;border:1px solid var(--line);width:100%;height:auto;display:block;object-fit:cover;background:#111}
 .stack .f:nth-child(1){transform:translateY(-18px)}
 .stack .f:nth-child(3){transform:translateY(-36px)}
 .facts-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,48px)}
@@ -233,9 +233,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="lead" data-en="Generalist video creator in New York. Vertical video for brands, creators and music. Open to freelance projects and full-time roles." data-ru="Видеокреатор-универсал из Нью-Йорка. Вертикальное видео для брендов, блогеров и музыки. Открыт к фриланс-проектам и работе в штате.">Generalist video creator in New York. Vertical video for brands, creators and music. Open to freelance projects and full-time roles.</p>
     </div>
     <div class="stack" aria-hidden="true">
-      <div class="f g-city"></div>
-      <div class="f g-portrait"></div>
-      <div class="f g-motion"></div>
+      <video class="f" src="media/DfadhcTiBOR.mp4" poster="media/DfadhcTiBOR.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <video class="f" src="media/De8luBRuV7v.mp4" poster="media/De8luBRuV7v.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <video class="f" src="media/DJr-w1Sv-1m.mp4" poster="media/DJr-w1Sv-1m.jpg" muted loop playsinline autoplay preload="metadata"></video>
     </div>
   </div>
 
@@ -721,6 +721,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       if(e.key === 'ArrowRight'){ step(1); e.preventDefault(); }
       if(e.key === 'ArrowLeft'){ step(-1); e.preventDefault(); }
     });
+  });
+
+  // Ролики наверху: без звука, по кругу; при «меньше движения» стоят на обложке
+  $$('.stack video').forEach(function(v){
+    v.muted = true;
+    if(reduced){ v.removeAttribute('autoplay'); v.pause(); return; }
+    var pr = v.play(); if(pr && pr.catch){ pr.catch(function(){}); }
   });
 
   // Видео прямо в карточке
