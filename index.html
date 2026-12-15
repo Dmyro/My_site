@@ -482,7 +482,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="rail" tabindex="0" aria-label="Central Park Cafe videos">
       <article class="card">
-        <button class="frame g-cafe" type="button" data-video="ig:p/DLibCkHvCDh" aria-label="Play: One ice cube, every cocktail on the menu" data-aria-en="Play: One ice cube, every cocktail on the menu" data-aria-ru="Смотреть: Один кубик льда, все коктейли меню"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Cocktails" data-ru="Коктейли">Cocktails</span></button>
+        <button class="frame g-cafe" type="button" data-video="ig:reel/DLibCkHvCDh" data-noembed aria-label="Play: One ice cube, every cocktail on the menu" data-aria-en="Play: One ice cube, every cocktail on the menu" data-aria-ru="Смотреть: Один кубик льда, все коктейли меню"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Cocktails" data-ru="Коктейли">Cocktails</span></button>
         <h4 data-en="One ice cube, every cocktail on the menu" data-ru="Один кубик льда, все коктейли меню">One ice cube, every cocktail on the menu</h4>
       </article>
       <article class="card">
@@ -539,7 +539,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="proj">
     <div class="proj-head">
       <h3>BLAT</h3>
-      <p class="label meta" data-en="“Kaifutsii”, official 360° music video · 2020" data-ru="«Kaifutsii», официальный клип 360° · 2020">“Kaifutsii”, official 360° music video · 2020</p>
+      <p class="label meta" data-en="“Kaifutsii”, official 360° music video · 2020" data-ru="«Кайфуцій», официальный клип 360° · 2020">“Kaifutsii”, official 360° music video · 2020</p>
       <p class="role-t" data-en="Camera operator and assistant director. Core crew of 7, about 35 people on set." data-ru="Оператор и ассистент режиссёра. Основная команда из 7 человек, на площадке около 35.">Camera operator and assistant director. Core crew of 7, about 35 people on set.</p>
       <p class="res" data-en="Designed the way to move the 360° camera between stairwell flights" data-ru="Придумал, как перемещать 360°-камеру между лестничными пролётами">Designed the way to move the 360° camera between stairwell flights</p>
     </div>
@@ -735,7 +735,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   // Плеер
   var dlg = $('#player'), box = $('#player-box'), ext = $('#player-ext');
-  function openVideo(v, title){
+  function openVideo(v, title, noembed){
     var i = v.indexOf(':'), kind = v.slice(0, i), id = v.slice(i + 1), src, url;
     if(kind === 'yt'){
       src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
@@ -744,7 +744,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       src = 'https://www.instagram.com/' + id + '/embed/';
       url = 'https://www.instagram.com/' + id + '/';
     }
-    if(!dlg || typeof dlg.showModal !== 'function'){ window.open(url, '_blank', 'noopener'); return; }
+    if(noembed || !dlg || typeof dlg.showModal !== 'function'){ window.open(url, '_blank', 'noopener'); return; }
     box.className = 'player-box ' + kind;
     box.innerHTML = '';
     var f = document.createElement('iframe');
@@ -759,7 +759,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $$('[data-video]').forEach(function(b){
     b.addEventListener('click', function(){
       var t = (b.getAttribute('aria-label') || b.textContent || '').replace(/^[^:]*:\s*/, '');
-      openVideo(b.getAttribute('data-video'), t);
+      openVideo(b.getAttribute('data-video'), t, b.hasAttribute('data-noembed'));
     });
   });
   $('#player-close').addEventListener('click', function(){ dlg.close(); });
