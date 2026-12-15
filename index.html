@@ -68,6 +68,9 @@ h1 span:nth-child(3){color:var(--accent)}
 .g-motion{background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(160deg,#243a5a,#101820)}
 .g-autumn{background:radial-gradient(circle at 50% 30%,rgba(214,120,40,.8),transparent 55%),linear-gradient(180deg,#3a1c0c,#120a05)}
 .g-biz{background:radial-gradient(circle at 25% 80%,rgba(70,130,190,.55),transparent 45%),linear-gradient(180deg,#2a3340,#0f1215)}
+.g-night{background:radial-gradient(circle at 30% 30%,rgba(220,70,70,.5),transparent 35%),radial-gradient(circle at 75% 45%,rgba(90,140,255,.45),transparent 35%),linear-gradient(180deg,#0d1020,#050507)}
+.g-cafe{background:radial-gradient(circle at 50% 65%,rgba(232,169,79,.6),transparent 45%),linear-gradient(180deg,#2b1712,#0e0807)}
+.g-mono{background:linear-gradient(165deg,#5a5956,#2a2a29 55%,#0e0e0e)}
 
 /* featured */
 .feat{display:grid;grid-template-columns:auto 1fr;gap:12px clamp(20px,4vw,48px);align-items:baseline;border:1px solid var(--accent);padding:clamp(18px,3vw,28px);margin-bottom:clamp(40px,6vw,72px)}
@@ -138,13 +141,44 @@ section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
 .frame .tag{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;align-self:flex-start}
 .frame .play{align-self:center;margin-top:auto;margin-bottom:auto;width:48px;height:48px;color:#fff;opacity:.9}
 .frame .big{font-family:var(--display);font-weight:800;color:#fff;font-size:20px;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
-.g-portrait .big{color:#111}
-.card h3{margin-top:12px;font-size:16px;font-weight:600}
+button.frame{width:100%;text-align:left;color:#fff;cursor:pointer}
+button.frame .play{transition:transform .15s}
+button.frame:hover .play{transform:scale(1.1)}
+button.frame:hover{border-color:var(--accent)}
+.card h4{margin-top:10px;font-size:15px;font-weight:600;line-height:1.35}
+.card.wide{flex-basis:clamp(280px,46vw,560px)}
+.card.wide .frame{aspect-ratio:16/9}
+.proj{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:20px clamp(20px,4vw,48px);padding:36px 0;border-top:1px solid var(--line)}
+.proj-head h3{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+.proj-head .meta{margin-top:8px}
+.proj-head .role-t{margin-top:12px;color:var(--muted);font-size:15px}
+.proj-head .res{margin-top:12px;font-size:15px;border-left:2px solid var(--accent);padding-left:12px}
+.proj-head .arrows{margin-top:18px}
+.more{display:inline-block;margin-top:14px;font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent)}
+.more:hover{color:var(--accent)}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:36px;border-top:1px solid var(--line)}
+.other{border:1px solid var(--line);padding:20px;display:grid;gap:8px;align-content:start}
+.other h3{font-family:var(--display);font-weight:700;font-size:20px}
+.other p{color:var(--muted);font-size:15px}
+.other .more{justify-self:start;margin-top:4px}
+dialog.player{border:0;padding:0;background:transparent;color:var(--ink);max-width:96vw;max-height:96vh;overflow:visible}
+dialog.player::backdrop{background:rgba(0,0,0,.86)}
+.player-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.player-top a{font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent)}
+.close{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.player-box iframe{display:block;border:0;background:#000}
+.player-box.yt iframe{width:min(960px,92vw);height:auto;aspect-ratio:16/9;max-height:80vh}
+.player-box.ig iframe{width:min(400px,92vw);height:min(720px,84vh);background:#fff}
+.feat .btn{margin-top:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent}
+.contacts a{text-decoration:none;border-bottom:1px solid var(--accent);justify-self:start;overflow-wrap:anywhere}
 .card p{font-size:14px;color:var(--muted);margin-top:2px}
 .card p.ph{margin-top:6px}
 
 /* contact */
-.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
 .contacts li{border:1px solid var(--line);padding:18px 20px;display:grid;gap:6px;align-content:start}
 .insta{font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none;border-bottom:1px solid var(--accent);justify-self:start}
 footer{border-top:1px solid var(--line);padding:28px 0 40px}
@@ -153,7 +187,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr}
   .stack{max-width:420px}
-  .builder,.roles,.facts,.contacts{grid-template-columns:1fr}
+  .builder,.roles,.facts,.others{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr 1fr}
+  .proj{grid-template-columns:1fr}
   .result{grid-template-columns:1fr}
   .feat{grid-template-columns:1fr}
   .facts-strip{grid-template-columns:1fr}
@@ -164,6 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .svc .p{grid-column:2;text-align:left}
   .tab{min-height:84px;padding:16px 14px}
   .tab .s{font-size:13px}
+  .contacts{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
@@ -214,7 +251,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <span class="label" data-en="Featured project" data-ru="Главный проект">Featured project</span>
     <div>
       <h2 data-en="Masterclass made with the Financial Times" data-ru="Мастер-класс, сделанный с Financial Times">Masterclass made with the Financial Times</h2>
-      <p data-en="I did the motion design: original overlays, transitions, graphics and animation." data-ru="Я делал моушн-дизайн: авторские оверлеи, переходы, графику и анимацию.">I did the motion design: original overlays, transitions, graphics and animation.</p>
+      <p data-en="Investing Masterclass, 2023. I made all the motion graphics for 10 lessons and edited several of them. The first lesson has 375K+ views." data-ru="Мастер-класс по инвестициям, 2023. Я сделал всю моушн-графику для 10 уроков и смонтировал несколько из них. У первого урока больше 375 тыс. просмотров.">Investing Masterclass, 2023. I made all the motion graphics for 10 lessons and edited several of them. The first lesson has 375K+ views.</p>
+      <button class="btn" type="button" data-video="yt:DtGvf5lWCDs" data-en="Watch lesson 1" data-ru="Смотреть урок 1">Watch lesson 1</button>
     </div>
   </div>
 
@@ -286,7 +324,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <pre id="msg" aria-live="polite"></pre>
           </div>
           <div class="side">
-            <button class="btn" type="button" id="copy" data-en="Copy" data-ru="Скопировать">Copy</button>
+            <a class="btn" id="mail" href="mailto:dmytro.dylevskyy@gmail.com" data-en="Send by email" data-ru="Отправить на почту">Send by email</a>
+            <button class="btn ghost" type="button" id="copy" data-en="Copy" data-ru="Скопировать">Copy</button>
             <span class="status label" id="status" role="status"></span>
           </div>
         </div>
@@ -338,10 +377,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="fact">
           <span class="label" data-en="Clients and projects" data-ru="Клиенты и проекты">Clients and projects</span>
           <ul>
-            <li data-en="NYC Water Cruises: all videos for Instagram and website, since 2025" data-ru="NYC Water Cruises: все видео для Instagram и сайта, с 2025 года">NYC Water Cruises: all videos for Instagram and website, since 2025</li>
-            <li>Bike Rent NYC, Nowaday Tours</li>
-            <li data-en="UGC for American brands, with @polyakows" data-ru="UGC для американских брендов, вместе с @polyakows">UGC for American brands, with @polyakows</li>
-            <li data-en="A project for Andre Tan" data-ru="Проект для Andre Tan">A project for Andre Tan</li>
+            <li data-en="Financial Times: Investing Masterclass, 2023" data-ru="Financial Times: мастер-класс по инвестициям, 2023">Financial Times: Investing Masterclass, 2023</li>
+            <li data-en="NYC Water Cruises: all video for Instagram, website and ads, since Feb 2025" data-ru="NYC Water Cruises: всё видео для Instagram, сайта и рекламы, с февраля 2025">NYC Water Cruises: all video for Instagram, website and ads, since Feb 2025</li>
+            <li data-en="Bike Rent NYC, Nowaday Tours, since 2025" data-ru="Bike Rent NYC, Nowaday Tours, с 2025 года">Bike Rent NYC, Nowaday Tours, since 2025</li>
+            <li>Central Park Cafe, 2025</li>
+            <li data-en="Andre Tan, fashion designer, 2026" data-ru="Andre Tan, дизайнер одежды, 2026">Andre Tan, fashion designer, 2026</li>
+            <li data-en="BLAT, 360° music video, 2020" data-ru="BLAT, клип 360°, 2020">BLAT, 360° music video, 2020</li>
+            <li data-en="UGC for US brands with Yuri Polyakov" data-ru="UGC для брендов США с Юрием Поляковым">UGC for US brands with Yuri Polyakov</li>
           </ul>
         </div>
         <div class="fact">
@@ -366,63 +408,169 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="head">
     <div>
       <h2 id="h-raboty" data-en="Work" data-ru="Работы">Work</h2>
-      <p data-en="A vertical reel of selected projects. Swipe or use the arrows." data-ru="Вертикальная лента избранных проектов. Листайте или используйте стрелки.">A vertical reel of selected projects. Swipe or use the arrows.</p>
-    </div>
-    <div class="arrows">
-      <button class="arrow" type="button" id="prev" aria-label="Previous" data-aria-en="Previous" data-aria-ru="Назад"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
-      <button class="arrow" type="button" id="next" aria-label="Next" data-aria-en="Next" data-aria-ru="Вперёд"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+      <p data-en="Selected projects. Tap a video to play it here." data-ru="Избранные проекты. Нажмите на видео, чтобы посмотреть его здесь.">Selected projects. Tap a video to play it here.</p>
     </div>
   </div>
 
-  <div class="rail" id="rail" tabindex="0" aria-label="Work reel" data-aria-en="Work reel" data-aria-ru="Лента работ">
-    <article class="card">
-      <div class="frame g-city"><span class="tag" data-en="Showreel" data-ru="Шоурил">Showreel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Manhattan showreel" data-ru="Шоурил Манхэттен">Manhattan showreel</span></div>
-      <h3 data-en="Manhattan showreel" data-ru="Шоурил Манхэттен">Manhattan showreel</h3>
-      <p data-en="Most viewed reel, 19.8K views" data-ru="Самый просматриваемый ролик, 19,8 тыс.">Most viewed reel, 19.8K views</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-motion"><span class="tag" data-en="Motion" data-ru="Моушн">Motion</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Financial Times</span></div>
-      <h3 data-en="Financial Times masterclass" data-ru="Мастер-класс Financial Times">Financial Times masterclass</h3>
-      <p data-en="Overlays, transitions, graphics, animation" data-ru="Оверлеи, переходы, графика, анимация">Overlays, transitions, graphics, animation</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-biz"><span class="tag" data-en="Brand" data-ru="Бренд">Brand</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">NYC Water Cruises</span></div>
+  <div class="proj">
+    <div class="proj-head">
+      <h3>Financial Times</h3>
+      <p class="label meta" data-en="Investing Masterclass · 2023" data-ru="Мастер-класс по инвестициям · 2023">Investing Masterclass · 2023</p>
+      <p class="role-t" data-en="Motion designer and editor. All motion graphics for a 10-lesson masterclass, about 15 minutes per lesson. Also edited several lessons." data-ru="Моушн-дизайнер и монтажёр. Вся моушн-графика для мастер-класса из 10 уроков, около 15 минут каждый. Также смонтировал несколько уроков.">Motion designer and editor. All motion graphics for a 10-lesson masterclass, about 15 minutes per lesson. Also edited several lessons.</p>
+      <p class="res" data-en="375K+ views on the first lesson" data-ru="375 тыс.+ просмотров у первого урока">375K+ views on the first lesson</p>
+    </div>
+    <div class="rail">
+      <article class="card wide">
+        <button class="frame" type="button" data-video="yt:DtGvf5lWCDs" style="background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.7)),#101820 url(https://i.ytimg.com/vi/DtGvf5lWCDs/hqdefault.jpg) center/cover" aria-label="Play: Lesson 1" data-aria-en="Play: Lesson 1" data-aria-ru="Смотреть: Урок 1"><span class="tag">YouTube</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Lesson 1" data-ru="Урок 1">Lesson 1</span></button>
+        <h4 data-en="Investing Masterclass, lesson 1" data-ru="Мастер-класс по инвестициям, урок 1">Investing Masterclass, lesson 1</h4>
+        <p data-en="Motion graphics" data-ru="Моушн-графика">Motion graphics</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
       <h3>NYC Water Cruises</h3>
-      <p data-en="Ongoing: Instagram and website videos" data-ru="Постоянный клиент: видео для Instagram и сайта">Ongoing: Instagram and website videos</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-portrait"><span class="tag" data-en="Project" data-ru="Проект">Project</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Andre Tan</span></div>
+      <p class="label meta" data-en="Feb 2025 – present" data-ru="С февраля 2025">Feb 2025 – present</p>
+      <p class="role-t" data-en="Creative direction, videography and editing. All video for Instagram, the website and paid ads." data-ru="Креативная концепция, съёмка и монтаж. Всё видео для Instagram, сайта и рекламы.">Creative direction, videography and editing. All video for Instagram, the website and paid ads.</p>
+      <p class="res" data-en="Top reel: 87K views" data-ru="Лучший рилс: 87 тыс. просмотров">Top reel: 87K views</p>
+      <a class="more" href="https://www.instagram.com/nycwatercruises/" target="_blank" rel="noopener">@nycwatercruises</a>
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous" data-aria-en="Previous" data-aria-ru="Назад"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><button class="arrow next" type="button" aria-label="Next" data-aria-en="Next" data-aria-ru="Вперёд"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div>
+    </div>
+    <div class="rail" tabindex="0" aria-label="NYC Water Cruises videos">
+      <article class="card">
+        <button class="frame g-biz" type="button" data-video="ig:p/DfadhcTiBOR" aria-label="Play: Sales video" data-aria-en="Play: Sales video" data-aria-ru="Смотреть: Продающее видео"><span class="tag" data-en="Paid ad" data-ru="Реклама">Paid ad</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Sales video" data-ru="Продающее видео">Sales video</span></button>
+        <h4 data-en="Sales video" data-ru="Продающее видео">Sales video</h4>
+        <p data-en="About 20 leads in 10 days as a paid ad" data-ru="Около 20 заявок за 10 дней в рекламе">About 20 leads in 10 days as a paid ad</p>
+      </article>
+      <article class="card">
+        <button class="frame g-city" type="button" data-video="ig:reel/Db81cBNihUA" aria-label="Play: Top reel" data-aria-en="Play: Top reel" data-aria-ru="Смотреть: Лучший рилс"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">87K</span></button>
+        <h4 data-en="Top reel" data-ru="Лучший рилс">Top reel</h4>
+        <p data-en="87K views" data-ru="87 тыс. просмотров">87K views</p>
+      </article>
+      <article class="card">
+        <button class="frame g-night" type="button" data-video="ig:reel/DWzZxEDgtax" aria-label="Play: Fourth of July on the water" data-aria-en="Play: Fourth of July on the water" data-aria-ru="Смотреть: 4 июля на воде"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="July 4th" data-ru="4 июля">July 4th</span></button>
+        <h4 data-en="Fourth of July on the water" data-ru="4 июля на воде">Fourth of July on the water</h4>
+        <p data-en="35K views" data-ru="35 тыс. просмотров">35K views</p>
+      </article>
+      <article class="card">
+        <button class="frame g-motion" type="button" data-video="ig:reel/DWFMM11jmEb" aria-label="Play: All of New York's fun on one boat" data-aria-en="Play: All of New York's fun on one boat" data-aria-ru="Смотреть: Всё веселье Нью-Йорка на одной яхте"><span class="tag" data-en="Concept" data-ru="Концепт">Concept</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="NYC on one boat" data-ru="Нью-Йорк на одной яхте">NYC on one boat</span></button>
+        <h4 data-en="All of New York's fun on one boat" data-ru="Всё веселье Нью-Йорка на одной яхте">All of New York's fun on one boat</h4>
+        <p data-en="Concept video" data-ru="Концептуальное видео">Concept video</p>
+      </article>
+      <article class="card">
+        <button class="frame g-autumn" type="button" data-video="ig:reel/DLYHD6ySxho" aria-label="Play: Celebrations and corporate events" data-aria-en="Play: Celebrations and corporate events" data-aria-ru="Смотреть: Праздники и корпоративы"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Events" data-ru="Праздники">Events</span></button>
+        <h4 data-en="Celebrations and corporate events" data-ru="Праздники и корпоративы">Celebrations and corporate events</h4>
+        <p data-en="Events on board" data-ru="Мероприятия на борту">Events on board</p>
+      </article>
+      <article class="card">
+        <button class="frame g-mono" type="button" data-video="ig:reel/DNTrgX3yIlZ" aria-label="Play: Soft, cinematic mood piece" data-aria-en="Play: Soft, cinematic mood piece" data-aria-ru="Смотреть: Мягкое кинематографичное настроение"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Mood" data-ru="Настроение">Mood</span></button>
+        <h4 data-en="Soft, cinematic mood piece" data-ru="Мягкое кинематографичное настроение">Soft, cinematic mood piece</h4>
+        <p data-en="Cinematic style" data-ru="Кинематографичный стиль">Cinematic style</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3>Central Park Cafe</h3>
+      <p class="label meta">2025</p>
+      <p class="role-t" data-en="Videography, editing and creative concepts." data-ru="Съёмка, монтаж и креативные идеи.">Videography, editing and creative concepts.</p>
+      <p class="res" data-en="Evenings regularly sold out after ad campaigns with these videos" data-ru="После рекламы с этими видео вечера регулярно были полностью распроданы">Evenings regularly sold out after ad campaigns with these videos</p>
+      <a class="more" href="https://www.instagram.com/centralparkcafe.nyc/" target="_blank" rel="noopener">@centralparkcafe.nyc</a>
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous" data-aria-en="Previous" data-aria-ru="Назад"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><button class="arrow next" type="button" aria-label="Next" data-aria-en="Next" data-aria-ru="Вперёд"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Central Park Cafe videos">
+      <article class="card">
+        <button class="frame g-cafe" type="button" data-video="ig:p/DLibCkHvCDh" aria-label="Play: One ice cube, every cocktail on the menu" data-aria-en="Play: One ice cube, every cocktail on the menu" data-aria-ru="Смотреть: Один кубик льда, все коктейли меню"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Cocktails" data-ru="Коктейли">Cocktails</span></button>
+        <h4 data-en="One ice cube, every cocktail on the menu" data-ru="Один кубик льда, все коктейли меню">One ice cube, every cocktail on the menu</h4>
+      </article>
+      <article class="card">
+        <button class="frame g-autumn" type="button" data-video="ig:p/DMd1yd6PMk2" aria-label="Play: Swipe the screen: burger turns into pizza" data-aria-en="Play: Swipe the screen: burger turns into pizza" data-aria-ru="Смотреть: Свайп по экрану: бургер превращается в пиццу"><span class="tag" data-en="Concept" data-ru="Концепт">Concept</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Burger to pizza" data-ru="Бургер в пиццу">Burger to pizza</span></button>
+        <h4 data-en="Swipe the screen: burger turns into pizza" data-ru="Свайп по экрану: бургер превращается в пиццу">Swipe the screen: burger turns into pizza</h4>
+      </article>
+      <article class="card">
+        <button class="frame g-motion" type="button" data-video="ig:p/DJr-w1Sv-1m" aria-label="Play: The atmosphere, with a graphic finish" data-aria-en="Play: The atmosphere, with a graphic finish" data-aria-ru="Смотреть: Атмосфера с графическим финалом"><span class="tag" data-en="Motion" data-ru="Моушн">Motion</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Atmosphere" data-ru="Атмосфера">Atmosphere</span></button>
+        <h4 data-en="The atmosphere, with a graphic finish" data-ru="Атмосфера с графическим финалом">The atmosphere, with a graphic finish</h4>
+      </article>
+      <article class="card">
+        <button class="frame g-night" type="button" data-video="ig:p/DOWKNovDG_r" aria-label="Play: Invitation to the nightly show" data-aria-en="Play: Invitation to the nightly show" data-aria-ru="Смотреть: Приглашение на вечернее шоу"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Night show" data-ru="Вечернее шоу">Night show</span></button>
+        <h4 data-en="Invitation to the nightly show" data-ru="Приглашение на вечернее шоу">Invitation to the nightly show</h4>
+      </article>
+      <article class="card">
+        <button class="frame g-cafe" type="button" data-video="ig:p/DbD0sZxxrVX" aria-label="Play: Burger, from grill to plate" data-aria-en="Play: Burger, from grill to plate" data-aria-ru="Смотреть: Бургер: от гриля до тарелки"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Grill to plate" data-ru="С гриля на тарелку">Grill to plate</span></button>
+        <h4 data-en="Burger, from grill to plate" data-ru="Бургер: от гриля до тарелки">Burger, from grill to plate</h4>
+      </article>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
       <h3>Andre Tan</h3>
-      <p class="ph" data-en="[what you did]" data-ru="[что вы делали]">[what you did]</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-autumn"><span class="tag">UGC</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="UGC for US brands" data-ru="UGC для брендов США">UGC for US brands</span></div>
-      <h3 data-en="UGC for American brands" data-ru="UGC для американских брендов">UGC for American brands</h3>
-      <p data-en="Filmed and edited with @polyakows" data-ru="Снимаю и монтирую вместе с @polyakows">Filmed and edited with @polyakows</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-bts"><span class="tag" data-en="Music" data-ru="Музыка">Music</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Music video" data-ru="Клип">Music video</span></div>
-      <h3 data-en="Music video" data-ru="Клип">Music video</h3>
-      <p class="ph" data-en="[artist and song]" data-ru="[артист и песня]">[artist and song]</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-city"><span class="tag" data-en="Series" data-ru="Серия">Series</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">In the City</span></div>
-      <h3>In the City</h3>
-      <p data-en="Personal series shot in New York" data-ru="Личная серия, снятая в Нью-Йорке">Personal series shot in New York</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
-    <article class="card">
-      <div class="frame g-portrait"><span class="tag" data-en="Creators" data-ru="Блогеры">Creators</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Beauty and restaurants" data-ru="Бьюти и рестораны">Beauty and restaurants</span></div>
-      <h3 data-en="Beauty and restaurant content" data-ru="Бьюти и рестораны">Beauty and restaurant content</h3>
-      <p class="ph" data-en="[client names]" data-ru="[названия клиентов]">[client names]</p>
-      <p class="ph" data-en="[link to video]" data-ru="[ссылка на видео]">[link to video]</p>
-    </article>
+      <p class="label meta" data-en="Ukrainian fashion designer · 2026" data-ru="Украинский дизайнер одежды · 2026">Ukrainian fashion designer · 2026</p>
+      <p class="role-t" data-en="Videography, editing and motion graphics." data-ru="Съёмка, монтаж и моушн-графика.">Videography, editing and motion graphics.</p>
+      <a class="more" href="https://www.instagram.com/andre_tan_official/" target="_blank" rel="noopener">@andre_tan_official</a>
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous" data-aria-en="Previous" data-aria-ru="Назад"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><button class="arrow next" type="button" aria-label="Next" data-aria-en="Next" data-aria-ru="Вперёд"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Andre Tan videos">
+      <article class="card">
+        <button class="frame g-mono" type="button" data-video="ig:p/De8luBRuV7v" aria-label="Play: Filmed for his main account" data-aria-en="Play: Filmed for his main account" data-aria-ru="Смотреть: Съёмка для основного аккаунта"><span class="tag" data-en="Filming" data-ru="Съёмка">Filming</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Andre Tan</span></button>
+        <h4 data-en="Filmed for his main account" data-ru="Съёмка для основного аккаунта">Filmed for his main account</h4>
+        <p data-en="Videography" data-ru="Съёмка">Videography</p>
+      </article>
+      <article class="card">
+        <button class="frame g-city" type="button" data-video="ig:p/DdZpuvJtFl_" aria-label="Play: Attention: the currency of the next 20 years" data-aria-en="Play: Attention: the currency of the next 20 years" data-aria-ru="Смотреть: Внимание: валюта ближайших 20 лет"><span class="tag">Reel</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Attention" data-ru="Внимание">Attention</span></button>
+        <h4 data-en="Attention: the currency of the next 20 years" data-ru="Внимание: валюта ближайших 20 лет">Attention: the currency of the next 20 years</h4>
+        <p data-en="Editing, footage, sound" data-ru="Монтаж, съёмка, звук">Editing, footage, sound</p>
+      </article>
+      <article class="card">
+        <button class="frame g-motion" type="button" data-video="ig:p/Ddj8ho2tVEO" aria-label="Play: Why a diploma matters less than self-education" data-aria-en="Play: Why a diploma matters less than self-education" data-aria-ru="Смотреть: Почему диплом значит меньше, чем самообразование"><span class="tag" data-en="Infographics" data-ru="Инфографика">Infographics</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Self-education" data-ru="Самообразование">Self-education</span></button>
+        <h4 data-en="Why a diploma matters less than self-education" data-ru="Почему диплом значит меньше, чем самообразование">Why a diploma matters less than self-education</h4>
+        <p data-en="Editing, infographics" data-ru="Монтаж, инфографика">Editing, infographics</p>
+      </article>
+      <article class="card">
+        <button class="frame g-biz" type="button" data-video="ig:p/Ddxa2hitkxe" aria-label="Play: Invest in yourself" data-aria-en="Play: Invest in yourself" data-aria-ru="Смотреть: Инвестируй в себя"><span class="tag" data-en="Graphics" data-ru="Графика">Graphics</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big" data-en="Invest in yourself" data-ru="Инвестируй в себя">Invest in yourself</span></button>
+        <h4 data-en="Invest in yourself" data-ru="Инвестируй в себя">Invest in yourself</h4>
+        <p data-en="Editing, graphics" data-ru="Монтаж, графика">Editing, graphics</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <h3>BLAT</h3>
+      <p class="label meta" data-en="“Kaifutsii”, official 360° music video · 2020" data-ru="«Kaifutsii», официальный клип 360° · 2020">“Kaifutsii”, official 360° music video · 2020</p>
+      <p class="role-t" data-en="Camera operator and assistant director. Core crew of 7, about 35 people on set." data-ru="Оператор и ассистент режиссёра. Основная команда из 7 человек, на площадке около 35.">Camera operator and assistant director. Core crew of 7, about 35 people on set.</p>
+      <p class="res" data-en="Designed the way to move the 360° camera between stairwell flights" data-ru="Придумал, как перемещать 360°-камеру между лестничными пролётами">Designed the way to move the 360° camera between stairwell flights</p>
+    </div>
+    <div class="rail">
+      <article class="card wide">
+        <button class="frame" type="button" data-video="yt:euZ-hs0qZj0" style="background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.7)),#050505 url(https://i.ytimg.com/vi/euZ-hs0qZj0/hqdefault.jpg) center/cover" aria-label="Play: BLAT, Kaifutsii" data-aria-en="Play: BLAT, Kaifutsii" data-aria-ru="Смотреть: BLAT, Kaifutsii"><span class="tag">YouTube · 360°</span><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="big">Kaifutsii</span></button>
+        <h4 data-en="Official 360° music video" data-ru="Официальный клип 360°">Official 360° music video</h4>
+        <p data-en="Drag the video to look around" data-ru="Потяните видео, чтобы осмотреться">Drag the video to look around</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="others">
+    <div class="other">
+      <span class="label" data-en="Also for the NYC Water Cruises owner" data-ru="Тоже для владельца NYC Water Cruises">Also for the NYC Water Cruises owner</span>
+      <h3>Bike Rent NYC</h3>
+      <p data-en="2025 – present" data-ru="С 2025 года">2025 – present</p>
+      <a class="more" href="https://www.instagram.com/bikerent.nyc/" target="_blank" rel="noopener">@bikerent.nyc</a>
+    </div>
+    <div class="other">
+      <span class="label" data-en="Also for the NYC Water Cruises owner" data-ru="Тоже для владельца NYC Water Cruises">Also for the NYC Water Cruises owner</span>
+      <h3>Nowaday Tours</h3>
+      <p data-en="2025 – present" data-ru="С 2025 года">2025 – present</p>
+      <a class="more" href="https://www.instagram.com/nowadaytours/" target="_blank" rel="noopener">@nowadaytours</a>
+    </div>
+    <div class="other">
+      <span class="label" data-en="UGC for US brands · 2025 – present" data-ru="UGC для брендов США · с 2025 года">UGC for US brands · 2025 – present</span>
+      <h3 data-en="With Yuri Polyakov" data-ru="С Юрием Поляковым">With Yuri Polyakov</h3>
+      <p data-en="With a US-based creator. Videos usually get 40K–60K views." data-ru="Вместе с блогером из США. Видео обычно набирают 40–60 тыс. просмотров.">With a US-based creator. Videos usually get 40K–60K views.</p>
+      <a class="more" href="https://www.instagram.com/polyakows/" target="_blank" rel="noopener">@polyakows</a>
+    </div>
   </div>
 </div>
 </section>
@@ -436,8 +584,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
   <ul class="contacts">
-    <li><span class="label">Instagram</span><a class="insta" href="https://www.instagram.com/dyl9l/">@dyl9l</a></li>
-    <li><span class="label" data-en="Email" data-ru="Почта">Email</span><span class="ph" data-en="[your email]" data-ru="[ваш e-mail]">[your email]</span></li>
+    <li><span class="label">Instagram</span><a class="insta" href="https://www.instagram.com/dyl9l/" target="_blank" rel="noopener">@dyl9l</a></li>
+    <li><span class="label" data-en="Email" data-ru="Почта">Email</span><a href="mailto:dmytro.dylevskyy@gmail.com">dmytro.dylevskyy@gmail.com</a></li>
+    <li><span class="label" data-en="Phone" data-ru="Телефон">Phone</span><a href="tel:+19297743933">(929) 774-3933</a></li>
     <li><span class="label" data-en="Location" data-ru="Город">Location</span><span data-en="New York, USA" data-ru="Нью-Йорк, США">New York, USA</span></li>
   </ul>
 </div>
@@ -451,6 +600,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </footer>
 
+<dialog class="player" id="player" aria-label="Video">
+  <div class="player-top">
+    <a id="player-ext" href="#" target="_blank" rel="noopener"></a>
+    <button class="close" type="button" id="player-close" aria-label="Close" data-aria-en="Close" data-aria-ru="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="player-box" id="player-box"></div>
+</dialog>
+
 <script>
 (function(){
   var SV = {edit:['video editing','монтаж'], shoot:['videography','видеосъёмка'], motion:['motion graphics','моушн-графика'], ugc:['UGC for brands','UGC для брендов']};
@@ -461,8 +618,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var UI = {
     none:['Select at least one service above and your message appears here.','Выберите хотя бы одну услугу выше, и здесь появится готовое сообщение.'],
     copied:['Copied','Скопировано'],
-    manual:['Text selected. Press Ctrl+C','Текст выделен, нажмите Ctrl+C']
+    manual:['Text selected. Press Ctrl+C','Текст выделен, нажмите Ctrl+C'],
+    subject:['Video project request','Заявка на видео'],
+    openYt:['Open on YouTube','Открыть на YouTube'],
+    openIg:['Open on Instagram','Открыть в Instagram']
   };
+  var EMAIL = 'dmytro.dylevskyy@gmail.com';
   var state = {svc:{edit:true,shoot:false,motion:false,ugc:false}, purpose:'reels', deadline:'two', have:'brief'};
   var lang = 'en';
   try{ var sv = localStorage.getItem('lang'); if(sv === 'ru' || sv === 'en'){ lang = sv; } }catch(e){}
@@ -521,6 +682,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       b.setAttribute('aria-pressed', state.svc[b.getAttribute('data-svc')] ? 'true' : 'false');
     });
     $('#msg').textContent = buildMessage();
+    var any = ORDER.some(function(k){return state.svc[k]});
+    $('#mail').href = 'mailto:' + EMAIL + (any ? '?subject=' + encodeURIComponent(L(UI.subject)) + '&body=' + encodeURIComponent(buildMessage()) : '');
   }
   $$('.svc').forEach(function(b){
     b.addEventListener('click', function(){
@@ -552,19 +715,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }catch(e){ manual(); }
   });
 
-  // Лента работ
-  var rail = $('#rail');
-  function step(dir){
-    var card = $('.card', rail);
-    var w = card ? card.getBoundingClientRect().width + 12 : 240;
-    rail.scrollBy({left: dir * w * 2, behavior: reduced ? 'auto' : 'smooth'});
-  }
-  $('#prev').addEventListener('click', function(){ step(-1); });
-  $('#next').addEventListener('click', function(){ step(1); });
-  rail.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight'){ step(1); e.preventDefault(); }
-    if(e.key === 'ArrowLeft'){ step(-1); e.preventDefault(); }
+  // Ленты работ
+  $$('.proj').forEach(function(p){
+    var rail = $('.rail', p), prev = $('.prev', p), next = $('.next', p);
+    if(!rail){ return; }
+    function step(dir){
+      var card = $('.card', rail);
+      var w = card ? card.getBoundingClientRect().width + 12 : 240;
+      rail.scrollBy({left: dir * w * 2, behavior: reduced ? 'auto' : 'smooth'});
+    }
+    if(prev){ prev.addEventListener('click', function(){ step(-1); }); }
+    if(next){ next.addEventListener('click', function(){ step(1); }); }
+    rail.addEventListener('keydown', function(e){
+      if(e.target !== rail){ return; }
+      if(e.key === 'ArrowRight'){ step(1); e.preventDefault(); }
+      if(e.key === 'ArrowLeft'){ step(-1); e.preventDefault(); }
+    });
   });
+
+  // Плеер
+  var dlg = $('#player'), box = $('#player-box'), ext = $('#player-ext');
+  function openVideo(v, title){
+    var i = v.indexOf(':'), kind = v.slice(0, i), id = v.slice(i + 1), src, url;
+    if(kind === 'yt'){
+      src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      url = 'https://www.youtube.com/watch?v=' + id;
+    } else {
+      src = 'https://www.instagram.com/' + id + '/embed/';
+      url = 'https://www.instagram.com/' + id + '/';
+    }
+    if(!dlg || typeof dlg.showModal !== 'function'){ window.open(url, '_blank', 'noopener'); return; }
+    box.className = 'player-box ' + kind;
+    box.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.src = src; f.title = title || 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    ext.href = url;
+    ext.textContent = L(kind === 'yt' ? UI.openYt : UI.openIg);
+    dlg.showModal();
+  }
+  $$('[data-video]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = (b.getAttribute('aria-label') || b.textContent || '').replace(/^[^:]*:\s*/, '');
+      openVideo(b.getAttribute('data-video'), t);
+    });
+  });
+  $('#player-close').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg){ dlg.close(); } });
+  dlg.addEventListener('close', function(){ box.innerHTML = ''; });
 
   // Язык
   function applyLang(){
