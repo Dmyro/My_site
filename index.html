@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dmytro Dylevskyy</title>
+<title>Dmytro Dylevskyy — Video Editor &amp; Videographer in New York</title>
+<meta name="description" content="Video editor, videographer and motion designer in New York. Reels, brand ads, UGC and music videos. Motion graphics for a Financial Times masterclass.">
+<link rel="canonical" href="https://dylevskyy.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dylevskyy.com/">
+<meta property="og:title" content="Dmytro Dylevskyy — Video Editor &amp; Videographer in New York">
+<meta property="og:description" content="Video editor, videographer and motion designer in New York. Reels, brand ads, UGC and music videos. Motion graphics for a Financial Times masterclass.">
+<meta property="og:image" content="https://dylevskyy.com/media/Db81cBNihUA.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,14 +102,13 @@ h1 span:nth-child(3){color:var(--accent)}
 
 /* order */
 .svc-list{margin-top:32px;border-top:1px solid var(--ink)}
-.svc{display:grid;grid-template-columns:44px 1fr auto;gap:8px 20px;align-items:center;width:100%;padding:20px 0;border-bottom:1px solid var(--line);min-height:84px}
+.svc{display:grid;grid-template-columns:44px 1fr;gap:8px 20px;align-items:center;width:100%;padding:20px 0;border-bottom:1px solid var(--line);min-height:84px}
 .svc .box{width:28px;height:28px;border:1px solid var(--muted);display:grid;place-items:center}
 .svc .box svg{width:16px;height:16px;opacity:0}
 .svc[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .svc[aria-pressed="true"] .box svg{opacity:1}
 .svc .n{font-family:var(--display);font-weight:700;font-size:clamp(18px,2.4vw,24px);display:block}
 .svc .d{font-size:15px;color:var(--muted);display:block;margin-top:2px}
-.svc .p{font-size:14px;text-align:right}
 .builder{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{min-height:44px;padding:0 16px;border:1px solid var(--line);display:inline-flex;align-items:center;font-size:15px;transition:border-color .15s,background .15s}
@@ -195,7 +202,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (max-width:520px){
   .svc{grid-template-columns:36px 1fr}
-  .svc .p{grid-column:2;text-align:left}
   .tab{min-height:84px;padding:16px 14px}
   .tab .s{font-size:13px}
   .contacts{grid-template-columns:1fr}
@@ -274,22 +280,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button class="svc" type="button" data-svc="edit" aria-pressed="true">
           <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
           <span><span class="n" data-en="Video editing" data-ru="Монтаж">Video editing</span><span class="d" data-en="Reels, TikTok, Shorts and longer videos. Pacing, color, sound, subtitles." data-ru="Reels, TikTok, Shorts и более длинные видео. Ритм, цвет, звук, субтитры.">Reels, TikTok, Shorts and longer videos. Pacing, color, sound, subtitles.</span></span>
-          <span class="p ph" data-en="[price from ...]" data-ru="[цена от ...]">[price from ...]</span>
         </button>
         <button class="svc" type="button" data-svc="shoot" aria-pressed="false">
           <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
           <span><span class="n" data-en="Videography" data-ru="Видеосъёмка">Videography</span><span class="d" data-en="Shooting for brands, creators and music videos, vertical or horizontal." data-ru="Съёмка для брендов, блогеров и клипов, вертикальная или горизонтальная.">Shooting for brands, creators and music videos, vertical or horizontal.</span></span>
-          <span class="p ph" data-en="[price from ...]" data-ru="[цена от ...]">[price from ...]</span>
         </button>
         <button class="svc" type="button" data-svc="motion" aria-pressed="false">
           <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
           <span><span class="n" data-en="Motion graphics" data-ru="Моушн-графика">Motion graphics</span><span class="d" data-en="Overlays, transitions, titles and animation for your video." data-ru="Оверлеи, переходы, титры и анимация для вашего видео.">Overlays, transitions, titles and animation for your video.</span></span>
-          <span class="p ph" data-en="[price from ...]" data-ru="[цена от ...]">[price from ...]</span>
         </button>
         <button class="svc" type="button" data-svc="ugc" aria-pressed="false">
           <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
           <span><span class="n" data-en="UGC for brands" data-ru="UGC для брендов">UGC for brands</span><span class="d" data-en="Creator-style videos, filmed and edited for American brands." data-ru="Видео в стиле блогеров: снимаю и монтирую для американских брендов.">Creator-style videos, filmed and edited for American brands.</span></span>
-          <span class="p ph" data-en="[price from ...]" data-ru="[цена от ...]">[price from ...]</span>
         </button>
       </div>
 
